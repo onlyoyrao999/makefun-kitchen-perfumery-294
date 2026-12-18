@@ -1,5 +1,14 @@
+#!/usr/bin/env python3
+"""Write a beginner inspired-by Black Opium perfume recipe (<=1000 chars).
+
+Fragrance grams in the recipe sum to 1.80g; with 8.20g perfumer's
+alcohol the batch is 10.00g at 18% fragrance concentration.
+"""
 import os
 from pathlib import Path
+
+FRAGRANCE_GRAMS = (0.30, 0.10, 0.45, 0.30, 0.25, 0.25, 0.10, 0.05)
+ALCOHOL_GRAMS = 8.20
 
 ENTRY = """Inspired-by Black Opium (not the actual formula): 10.00g eau de parfum, 18% fragrance.
 Use cosmetic-grade oils/accords, 0.01g scale.
@@ -16,6 +25,8 @@ def check(entry: str) -> str:
     entry.encode("utf-8")
     if not (1 <= len(entry) <= 1000) or not entry.strip():
         raise ValueError(f"entry must be 1-1000 non-whitespace characters, got {len(entry)}")
+    if abs(sum(FRAGRANCE_GRAMS) + ALCOHOL_GRAMS - 10.00) > 1e-9:
+        raise ValueError("recipe grams must sum to a 10.00g batch")
     lowered = entry.lower()
     for needle in ("coffee", "vanilla", "jasmine", "macerate", "patch-test", "g"):
         if needle not in lowered:
